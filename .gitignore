@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+*.log
+
+# Uploaded documents & local metadata store (keep the folder, ignore the contents)
+data/documents/*
+!data/documents/.gitkeep
+
+.DS_Store
