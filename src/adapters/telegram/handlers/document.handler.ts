@@ -2,7 +2,7 @@ import type { Bot } from 'grammy';
 import type { BotDependencies } from '../bot.js';
 import { consumeAwaitingDocument } from '../session.js';
 
-const SUPPORTED_EXTENSIONS = ['.pdf', '.txt'];
+const SUPPORTED_EXTENSIONS = ['.pdf', '.txt', '.docx'];
 
 export function registerDocumentHandler(bot: Bot, deps: BotDependencies): void {
   bot.on('message:document', async (ctx) => {
@@ -16,7 +16,7 @@ export function registerDocumentHandler(bot: Bot, deps: BotDependencies): void {
     const isSupported = SUPPORTED_EXTENSIONS.some((ext) => filename.toLowerCase().endsWith(ext));
 
     if (!isSupported) {
-      await ctx.reply('❌ Unsupported file type.\nPlease upload a PDF or TXT file.');
+      await ctx.reply('❌ Unsupported file type.\nPlease upload a PDF, DOCX, or TXT file.');
       return;
     }
 

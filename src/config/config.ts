@@ -23,6 +23,15 @@ const envSchema = z.object({
   CHUNK_OVERLAP: z.coerce.number().int().nonnegative().default(150),
 
   RETRIEVAL_TOP_K: z.coerce.number().int().positive().default(5),
+
+  OSRM_URL: z.string().url().default('http://router.project-osrm.org'),
+  NOMINATIM_URL: z.string().url().default('https://nominatim.openstreetmap.org'),
+
+  DATABASE_URL: z
+    .string()
+    .default('postgresql://travel:travel@localhost:5432/travel_copilot'),
+
+  FUEL_LEVEL_TIME: z.coerce.number().int().positive().default(30),
 });
 
 function loadConfig() {

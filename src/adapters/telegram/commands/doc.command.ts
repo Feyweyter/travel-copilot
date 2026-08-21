@@ -7,6 +7,6 @@ export function registerDocCommand(bot: Bot): void {
     if (!userId) return;
 
     markAwaitingDocument(userId);
-    await ctx.reply('Please attach your travel document (PDF or TXT).');
+    await ctx.reply('Please attach your travel document (PDF, DOCX, or TXT).');
   });
 }
